@@ -1,16 +1,16 @@
-# [App Name]
+# TimerDataField
 
-[One or two sentences describing what this app does and why it exists.]
+A simple timer datafield for Garmin Venu 3 that displays elapsed time in MM:SS format. Single tap toggles between running and paused, double tap resets to 00:00.
 
 ---
 
 ## About This Project
 
-This app was built through **vibecoding** — a development approach where the human provides direction, intent, and testing, and an AI (in this case, Claude by Anthropic) writes all of the code. I have no formal programming background; this is an experiment in what's possible when curiosity and AI assistance meet.
+This app was built through **vibecoding** — a development approach where the human provides direction, intent, and testing, and an AI (Qwen-3-Coder-Next by Alibaba Cloud) writes all of the code. I have no formal programming background; this is an experiment in what's possible when curiosity and AI assistance meet.
 
-Every line of Monkey C in this project was written by Claude. My role was to describe what I wanted, test each iteration on a real Garmin Venu 3, report back what worked and what didn't, and keep pushing until the result was something I was happy with.
+Every line of Monkey C in this project was written by Qwen-3-Coder-Next. My role was to describe what I wanted, test each iteration on a real Garmin Venu 3, report back what worked and what didn't, and keep pushing until the result was something I was happy with.
 
-As part of this process, I've been building a knowledge base — a growing collection of Markdown documents that capture the real-world lessons Claude and I have uncovered together: non-obvious API behaviours, compiler quirks, layout constraints specific to the Venu 3's circular display, and fixes for bugs that aren't covered anywhere in the official SDK documentation. These files are fed back into Claude at the start of each new session so the knowledge carries forward rather than being rediscovered from scratch every time.
+As part of this process, I've been building a knowledge base — a growing collection of Markdown documents that capture the real-world lessons Claude and I have uncovered together: non-obvious API behaviours, compiler quirks, layout constraints specific to the Venu 3's circular display, and fixes for bugs that aren't covered anywhere in the official SDK documentation. These files are fed back into Qwen-3-Coder-Next at the start of each new session so the knowledge carries forward rather than being rediscovered from scratch every time.
 
 The knowledge base is open source. If you're building Connect IQ apps for the Venu 3 and want to skip some of the trial and error, you're welcome to use it:
 
@@ -26,9 +26,9 @@ Each release includes three files. All three contain the same app — the differ
 
 | File | Size | Best for |
 |------|------|----------|
-| `[AppName]-release.prg` | Smallest | Most users — just install and run |
-| `[AppName]-debug.prg` | ~4× larger | Troubleshooting crashes — includes debug symbols |
-| `[AppName].iq` | Small (7-zip archive) | Developers / advanced users |
+| `TimerDataField-release.prg` | Smallest | Most users — just install and run |
+| `TimerDataField-debug.prg` | ~4× larger | Troubleshooting crashes — includes debug symbols |
+| `TimerDataField.iq` | Small (7-zip archive) | Developers / advanced users |
 
 **Release `.prg`** is a fully optimised build with debug symbols and logging stripped out. This is what you want if you just want to use the app.
 
@@ -71,4 +71,10 @@ Compatibility with other devices has not been tested.
 
 ## Notes
 
-[Any app-specific notes, known limitations, or usage tips go here.]
+### Usage
+
+- **00:00 display**: Timer starts at zero
+- **Single tap**: Toggles between RUNNING and PAUSED states
+- **Double tap (within 0.5 seconds)**: Resets timer to 00:00
+
+The timer uses `System.getTimer()` for millisecond-precision double-tap detection, ensuring accurate timing even when the timer is paused.
